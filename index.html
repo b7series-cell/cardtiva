@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cardtiva: Interactive AI digital business cards</title>
+  <meta name="description" content="Subscription digital business cards with real-voice greetings, zero-halo alpha transparency, live outfit switching, 1-tap vCard saving, NFC and QR sharing, and rear-camera AR placement.">
+  <meta name="theme-color" content="#eef0f3">
+  <link rel="canonical" href="https://cardtiva.com/">
+  <meta property="og:url" content="https://cardtiva.com/">
+  <meta property="og:title" content="Cardtiva: Interactive AI digital business cards">
+  <meta property="og:description" content="Preview John Curri's live talking digital business card with 6 outfits, NFC/QR sharing, and rear-camera AR placement.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="skip-link" href="#main">Skip to main content</a>
+
+      <a class="brand" href="#top" aria-label="Cardtiva home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" style="color: var(--accent);"/>
+          <rect x="7" y="9" width="14" height="14" rx="3" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="2.2"/>
+          <path d="M19 12.5h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-9" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2" fill="currentColor" style="color: var(--accent-ink);"/>
+          <path d="M10.5 20.5c.8-2.1 2-3.1 3.5-3.1s2.7 1 3.5 3.1" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span>cardtiva</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#alpha">Transparency</a>
+        <a class="nav-link" href="#outfits">Outfits</a>
+        <a class="nav-link" href="#ar">AR preview</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm btn-nav-cta" href="#subscribe">Start your card</a>
+        <button type="button" class="nav-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle navigation menu">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a class="mobile-menu-link" href="#how">How it works</a>
+      <a class="mobile-menu-link" href="#alpha">Transparency</a>
+      <a class="mobile-menu-link" href="#outfits">Outfits</a>
+      <a class="mobile-menu-link" href="#ar">AR preview</a>
+      <a class="mobile-menu-link" href="#pricing">Pricing</a>
+      <a class="mobile-menu-link" href="#faq">FAQ</a>
+    </nav>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#subscribe">Start your card</a>
+      <a class="btn btn-secondary" href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer">Open John Curri card</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero + Live Interactive John Curri Flagship Card -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Digital business cards that speak.</h1>
+          <p class="lead">Tap an NFC card or scan a QR code to meet a talking AI presenter right in any phone browser, no app required.</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#subscribe">
+              Start your card
+              <svg class="icon btn-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer">
+              Open live demo
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-meta-note"><strong>Flagship live card:</strong> John Curri at Realty World Curri Properties on Florida’s Space Coast. Try outfits, greeting audio, hologram mode, vCard download, and NFC/QR right here.</p>
+
+          <div class="hero-facts" aria-label="Technical specifications of John Curri's card">
+            <div>
+              <span class="hero-fact-value">6 outfits</span>
+              <span class="hero-fact-label">Instant fabric swap</span>
+            </div>
+            <div>
+              <span class="hero-fact-value">1088x960</span>
+              <span class="hero-fact-label">Alpha-packed MP4</span>
+            </div>
+            <div>
+              <span class="hero-fact-value">Zero apps</span>
+              <span class="hero-fact-label">No login required</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive John Curri Card Stage -->
+        <div class="stage-card" id="liveStageCard" aria-label="Interactive live preview of John Curri's digital business card">
+          <div class="stage-header">
+            <div class="stage-identity">
+              <div class="stage-name">John Curri</div>
+              <div class="stage-role">Residential and commercial real estate, Space Coast</div>
+            </div>
+            <div class="stage-logo-wrap">
+              <img class="stage-logo stage-logo-navy" src="./assets/john/curri-logo-navy.png" alt="Realty World Curri Properties logo" width="120" height="40">
+              <img class="stage-logo stage-logo-white" src="./assets/john/curri-logo-white.png" alt="Realty World Curri Properties logo" width="120" height="40">
+            </div>
+          </div>
+
+          <div class="mode-toggle-row">
+            <div class="segmented" role="group" aria-label="Display mode">
+              <button type="button" class="seg-btn" id="modeNaturalBtn" aria-pressed="true">Natural</button>
+              <button type="button" class="seg-btn" id="modeHoloBtn" aria-pressed="false">Hologram</button>
+            </div>
+
+            <div class="swatch-row" role="group" aria-label="Choose John Curri's outfit">
+              <button type="button" class="swatch-btn" data-outfit="suit" aria-pressed="true" aria-label="Charcoal Suit" title="Charcoal Suit">
+                <img src="./assets/john/outfits/swatch-suit.jpg" alt="" width="28" height="28">
+              </button>
+              <button type="button" class="swatch-btn" data-outfit="tweed-burgundy" aria-pressed="false" aria-label="Tweed and Burgundy" title="Tweed and Burgundy">
+                <img src="./assets/john/outfits/swatch-tweed-burgundy.jpg" alt="" width="28" height="28">
+              </button>
+              <button type="button" class="swatch-btn" data-outfit="navy-paisley" aria-pressed="false" aria-label="Navy and Paisley" title="Navy and Paisley">
+                <img src="./assets/john/outfits/swatch-navy-paisley.jpg" alt="" width="28" height="28">
+              </button>
+              <button type="button" class="swatch-btn" data-outfit="red-paisley" aria-pressed="false" aria-label="Red Paisley" title="Red Paisley">
+                <img src="./assets/john/outfits/swatch-red-paisley.jpg" alt="" width="28" height="28">
+              </button>
+              <button type="button" class="swatch-btn" data-outfit="lemon" aria-pressed="false" aria-label="Lemon Print" title="Lemon Print">
+                <img src="./assets/john/outfits/swatch-lemon.jpg" alt="" width="28" height="28">
+              </button>
+              <button type="button" class="swatch-btn" data-outfit="grey-tweed" aria-pressed="false" aria-label="Grey Tweed" title="Grey Tweed">
+                <img src="./assets/john/outfits/swatch-grey-tweed.jpg" alt="" width="28" height="28">
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-viewport">
+            <span class="stage-outfit-caption" id="activeOutfitLabel">Charcoal Suit</span>
+            <a class="stage-live-link" href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer" aria-label="Open full live John Curri card in a new tab">
+              Full card
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+
+            <div class="stage-quick-rail stage-quick-rail--left" aria-label="Quick contact actions">
+              <button type="button" class="quick-icon-btn" id="openShareFromRailBtn" aria-label="Open NFC and QR share guide" title="NFC and QR guide">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/>
+                  <rect x="14" y="3" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/>
+                  <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+                </svg>
+              </button>
+              <a class="quick-icon-btn" href="#ar" aria-label="Preview AR room placement" title="AR room placement">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="stage-quick-rail stage-quick-rail--right" aria-label="Property links">
+              <a class="quick-icon-btn" href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Curri Properties website" title="Curri Properties">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </a>
+              <a class="quick-icon-btn" href="./assets/john/john-curri.vcf" download="john-curri.vcf" aria-label="Download John Curri vCard file" title="Download .vcf">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="holo-stage-box">
+              <img class="holo-poster" id="holoPoster" src="./assets/john/cutouts/suit.webp" alt="John Curri standing full-body studio cutout in Charcoal Suit" width="544" height="960">
+              <canvas class="holo-canvas" id="holoCanvas" width="544" height="960" aria-label="Live composited video of John Curri"></canvas>
+            </div>
+
+            <video class="src-video" id="idleVideo" src="./assets/john/idle.mp4" poster="./assets/john/cutouts/suit.webp" loop muted playsinline preload="metadata" crossorigin="anonymous"></video>
+            <video class="src-video" id="greetVideo" src="./assets/john/greeting.mp4" poster="./assets/john/cutouts/suit.webp" playsinline preload="none" crossorigin="anonymous"></video>
+          </div>
+
+          <div class="speech-progress" id="speechBar" aria-live="polite">
+            <div class="speech-track">
+              <div class="speech-fill" id="speechFill"></div>
+            </div>
+            <span class="speech-time" id="speechTime">0.0s</span>
+          </div>
+
+          <div class="stage-notice" id="stageNotice" role="status"></div>
+
+          <div class="stage-controls">
+            <button type="button" class="btn btn-secondary btn-sm stage-btn-hear" id="hearBtn">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <span id="hearBtnLabel">Play greeting</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm stage-btn-share" id="shareModalBtn">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+                <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+              </svg>
+              <span>NFC and QR</span>
+            </button>
+            <button type="button" class="btn stage-btn-save" id="saveContactBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+              <span id="saveContactLabel">Save contact (.vcf)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How NFC, QR, Talking Greeting, vCard & AR Work Together -->
+    <section class="section ground-surface" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="how-title">One link from pocket tap to saved contact</h2>
+            <p class="lead">Every Cardtiva card opens directly in Safari or Chrome from an NFC tap or QR scan, then guides the visitor to hear you speak and save your contact file.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <div class="step-num-row">
+                <span class="step-num">01</span>
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <path d="M15 9.5a3.5 3.5 0 0 1 0 5"/>
+                  <path d="M17.5 7.5a6.5 6.5 0 0 1 0 9"/>
+                </svg>
+              </div>
+              <h3>Tap an NFC card</h3>
+              <p class="step-desc">Hold a programmed NFC card near the top edge of an iPhone or Android phone. The browser notification opens your live card URL immediately.</p>
+            </div>
+            <div class="step-foot">?src=nfc attribution</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <div class="step-num-row">
+                <span class="step-num">02</span>
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/>
+                  <rect x="14" y="3" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/>
+                  <path d="M14 14h3v3h-3zM20 14v3M14 20h6"/>
+                </svg>
+              </div>
+              <h3>Scan a QR code</h3>
+              <p class="step-desc">Print the vector SVG QR code on flyers, yard signs, and trade show badges. Any phone camera opens the exact same interactive experience.</p>
+            </div>
+            <div class="step-foot">?src=qr vector SVG</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <div class="step-num-row">
+                <span class="step-num">03</span>
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </div>
+              <h3>Hear greeting and switch looks</h3>
+              <p class="step-desc">Visitors play your real-voice talking greeting, toggle Natural or Hologram display, and swap between tailored outfits with zero page reload.</p>
+            </div>
+            <div class="step-foot">Synced CTA cue at 7.55s</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <div class="step-num-row">
+                <span class="step-num">04</span>
+                <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="8.5" cy="7" r="4"/>
+                  <line x1="20" y1="8" x2="20" y2="14"/>
+                  <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+              </div>
+              <h3>Save vCard or place in AR</h3>
+              <p class="step-desc">The Save Contact button pulses when your greeting mentions it, downloading a photo-embedded vCard 3.0 file. Phones can also open rear-camera AR.</p>
+            </div>
+            <div class="step-foot">vCard 3.0 + WebRTC AR</div>
+          </article>
+        </div>
+
+        <div class="share-strip">
+          <div class="share-qr-thumb">
+            <img src="./assets/john/john-qr.svg" alt="Real scannable QR code for John Curri's digital business card" width="72" height="72">
+          </div>
+          <div class="share-strip-copy">
+            <h3>Scan John Curri’s real QR code</h3>
+            <p>Point any smartphone camera at this code to open the live hosted card with full rear-camera AR placement, or inspect the NFC write URL and download the SVG file.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="shareStripOpenBtn">Inspect NFC and QR</button>
+            <a class="btn btn-primary btn-sm" href="./assets/john/john-qr.svg" download="john-curri-qr.svg">Download QR</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Halo Neural Transparency (Dark Band) -->
+    <section class="section ground-inverse" id="alpha" aria-labelledby="alpha-title">
+      <div class="wrap alpha-grid">
+        <div class="alpha-copy">
+          <h2 id="alpha-title">Zero-halo neural transparency on every frame</h2>
+          <p class="lead">Standard web video struggles with clean hair and jacket edges. Cardtiva packs each frame into a single 1088x960 MP4: dilated RGB color on the left 544px and an RVM grayscale alpha matte on the right 544px.</p>
+
+          <div class="spec-ledger" aria-label="Alpha-packed video technical specifications">
+            <div class="spec-row">
+              <span class="spec-key">Source container</span>
+              <span class="spec-val">1088x960 H.264 MP4</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Left half (RGB channel)</span>
+              <span class="spec-val">544x960 edge-dilated</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Right half (Alpha matte)</span>
+              <span class="spec-val">544x960 neural RVM</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Client compositor</span>
+              <span class="spec-val">2D Canvas, cutoff a &lt;= 6</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Idle loop weight</span>
+              <span class="spec-val">502 KB (Charcoal Suit)</span>
+            </div>
+          </div>
+
+          <p class="muted-inline">Because the foreground RGB extends past the silhouette edge, video compression never bleeds dark background pixels into skin, collars, or hair. Switch the result backdrop to inspect the cutout edge cleanly.</p>
+        </div>
+
+        <div class="alpha-demo">
+          <div class="alpha-tabs">
+            <span class="mono muted-inline">Real frame from idle.mp4</span>
+            <div class="alpha-bg-picker" role="group" aria-label="Backdrop behind composited cutout">
+              <button type="button" class="pill-choice" data-alpha-bg="holo" aria-pressed="true">Emerald</button>
+              <button type="button" class="pill-choice" data-alpha-bg="checker" aria-pressed="false">Grid</button>
+              <button type="button" class="pill-choice" data-alpha-bg="cobalt" aria-pressed="false">Cobalt</button>
+            </div>
+          </div>
+
+          <div class="alpha-compare">
+            <div class="alpha-pane">
+              <span class="alpha-pane-label">Left RGB</span>
+              <img src="./assets/john/cutouts/suit-rgb.webp" alt="Left half of side-by-side alpha-packed video showing edge-dilated RGB portrait of John Curri" width="544" height="960">
+            </div>
+            <div class="alpha-pane">
+              <span class="alpha-pane-label">Right matte</span>
+              <img src="./assets/john/cutouts/suit-matte.webp" alt="Right half of side-by-side alpha-packed video showing grayscale neural alpha matte" width="544" height="960">
+            </div>
+            <div class="alpha-pane alpha-result-pane is-holo" id="alphaResultPane">
+              <span class="alpha-pane-label">Composited</span>
+              <img src="./assets/john/cutouts/suit.webp" alt="Final zero-halo composited cutout of John Curri over chosen backdrop" width="544" height="960">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Real Outfits Gallery -->
+    <section class="section" id="outfits" aria-labelledby="outfits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h2 id="outfits-title">Six tailored outfits, switched in one tap</h2>
+            <p class="lead">Select any look from John Curri’s real studio wardrobe to update both the live greeting player at the top and the AR room preview below.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#top" id="jumpToPlayerBtn">Jump to live player</a>
+        </div>
+
+        <div class="outfits-grid" role="group" aria-label="John Curri outfit collection">
+          <button type="button" class="outfit-card" data-outfit-select="suit" aria-pressed="true">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/suit.webp" alt="John Curri wearing Charcoal Suit with sky blue dress shirt" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-suit.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Charcoal Suit</span>
+                  <span class="outfit-tag">Default idle and greeting</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="suit">Active</span>
+            </div>
+          </button>
+
+          <button type="button" class="outfit-card" data-outfit-select="tweed-burgundy" aria-pressed="false">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/tweed-burgundy.webp" alt="John Curri wearing Tweed blazer over burgundy shirt and jeans" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-tweed-burgundy.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Tweed and Burgundy</span>
+                  <span class="outfit-tag">Smart casual jacket</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="tweed-burgundy">Select</span>
+            </div>
+          </button>
+
+          <button type="button" class="outfit-card" data-outfit-select="navy-paisley" aria-pressed="false">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/navy-paisley.webp" alt="John Curri wearing Navy blazer with patterned paisley shirt" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-navy-paisley.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Navy and Paisley</span>
+                  <span class="outfit-tag">Listing appointments</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="navy-paisley">Select</span>
+            </div>
+          </button>
+
+          <button type="button" class="outfit-card" data-outfit-select="red-paisley" aria-pressed="false">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/red-paisley.webp" alt="John Curri wearing Red Paisley button-down shirt and dark jeans" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-red-paisley.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Red Paisley</span>
+                  <span class="outfit-tag">Open-house casual</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="red-paisley">Select</span>
+            </div>
+          </button>
+
+          <button type="button" class="outfit-card" data-outfit-select="lemon" aria-pressed="false">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/lemon.webp" alt="John Curri wearing coastal Lemon Print short-sleeve shirt" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-lemon.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Lemon Print</span>
+                  <span class="outfit-tag">Coastal Space Coast look</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="lemon">Select</span>
+            </div>
+          </button>
+
+          <button type="button" class="outfit-card" data-outfit-select="grey-tweed" aria-pressed="false">
+            <div class="outfit-photo-wrap">
+              <img src="./assets/john/portraits/grey-tweed.webp" alt="John Curri wearing Grey Tweed blazer over black tee" width="544" height="976">
+            </div>
+            <div class="outfit-meta">
+              <div class="outfit-info">
+                <span class="outfit-swatch-lg"><img src="./assets/john/outfits/swatch-grey-tweed.jpg" alt="" width="32" height="32"></span>
+                <span>
+                  <span class="outfit-name">Grey Tweed</span>
+                  <span class="outfit-tag">Evening networking</span>
+                </span>
+              </div>
+              <span class="outfit-state" data-outfit-state="grey-tweed">Select</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AR Room Placement Interactive Preview -->
+    <section class="section ground-surface" id="ar" aria-labelledby="ar-title">
+      <div class="wrap ar-grid">
+        <div class="ar-copy">
+          <h2 id="ar-title">Place your presenter inside any room</h2>
+          <p class="lead">On smartphones over HTTPS, Cardtiva uses the rear camera and W3C device orientation math to anchor the speaker in real space. Preview drag, resize, and lock controls right here against sample rooms.</p>
+
+          <div class="ar-scene-list" role="group" aria-label="Sample backdrop room">
+            <button type="button" class="ar-pill" data-ar-scene="open-house" aria-pressed="true">Open house foyer</button>
+            <button type="button" class="ar-pill" data-ar-scene="office-lobby" aria-pressed="false">Office lobby</button>
+            <button type="button" class="ar-pill" data-ar-scene="dark-stage" aria-pressed="false">Dark studio</button>
+          </div>
+
+          <div class="ar-controls-panel">
+            <div class="ar-slider-row">
+              <label for="arScaleRange">Presenter scale (<span class="mono" id="arScaleVal">100%</span>)</label>
+              <input class="ar-slider" id="arScaleRange" type="range" min="0.55" max="1.25" step="0.01" value="1">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="arLockBtn" aria-pressed="false">Lock position</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="arResetBtn">Reset position</button>
+              <a class="btn btn-primary btn-sm" href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer">Open live camera AR</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ar-stage" id="arStage" aria-label="Interactive room placement preview. Drag John Curri to reposition him.">
+          <img class="ar-backdrop-img" id="arBackdropOpenHouse" src="./assets/rooms/open-house.webp" alt="Bright empty modern Florida coastal foyer interior backdrop" width="1280" height="720">
+          <img class="ar-backdrop-img is-hidden" id="arBackdropOffice" src="./assets/rooms/office-lobby.webp" alt="Minimalist empty architectural office lobby backdrop" width="1280" height="720">
+          <span class="ar-lock-badge" id="arStatusBadge">Unlocked</span>
+          <span class="ar-floor-hint" id="arHintText">Drag presenter across the room or use scale slider</span>
+          <div class="ar-person" id="arPerson">
+            <div class="ar-contact-shadow" aria-hidden="true"></div>
+            <img id="arPersonImg" src="./assets/john/cutouts/suit.webp" alt="John Curri placed in the preview room" width="544" height="960">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing (Clearly Labeled Editable Placeholder Tiers) -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="pricing-top-bar">
+          <div class="section-head-copy">
+            <h2 id="pricing-title">Subscription plans</h2>
+            <p class="lead">Built for solo professionals who want one memorable card and for companies managing cards across an entire team.</p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Billing cycle preview">
+            <button type="button" class="seg-btn" id="billMonthlyBtn" aria-pressed="true">Monthly</button>
+            <button type="button" class="seg-btn" id="billAnnualBtn" aria-pressed="false">Annual</button>
+          </div>
+        </div>
+
+        <div class="pricing-notice" role="note">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent); margin-top: 2px;">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div><strong>Editable placeholder pricing.</strong> Dollar figures below are temporary owner placeholders for layout review before launch. Final subscription pricing and checkout terms will be set by the Cardtiva owner before billing is turned on.</div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card" aria-labelledby="plan-ind-title">
+            <div>
+              <div class="plan-header">
+                <div class="plan-label-row">
+                  <h3 id="plan-ind-title">Individual</h3>
+                  <span class="plan-tag">Editable placeholder</span>
+                </div>
+                <p class="muted-inline">For independent brokers, founders, consultants, and sales professionals.</p>
+                <div class="plan-price-block">
+                  <span class="plan-price" id="priceIndividual">$XX</span>
+                  <span class="plan-unit" id="unitIndividual">per month (placeholder)</span>
+                </div>
+                <p class="plan-placeholder-note">Edit PRICE_TIERS in app.js before launch</p>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>1 interactive talking digital business card URL</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Zero-halo 1088x960 alpha-packed idle and greeting videos</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Natural and Hologram display modes</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Multiple tailored outfit swaps with fabric swatches</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>1-tap Save Contact vCard 3.0 (.vcf) with portrait photo</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>NFC tap URL, downloadable SVG QR code, and rear-camera AR</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn btn-secondary" data-select-plan="individual">Request Individual plan</button>
+          </article>
+
+          <article class="plan-card is-featured" aria-labelledby="plan-team-title">
+            <div>
+              <div class="plan-header">
+                <div class="plan-label-row">
+                  <h3 id="plan-team-title">Company / Team</h3>
+                  <span class="plan-tag">Editable placeholder</span>
+                </div>
+                <p class="muted-inline">For brokerages, agencies, dealerships, and sales teams rolling out branded cards.</p>
+                <div class="plan-price-block">
+                  <span class="plan-price" id="priceTeam">$XX</span>
+                  <span class="plan-unit" id="unitTeam">per seat / month (placeholder)</span>
+                </div>
+                <p class="plan-placeholder-note">Custom onboarding and volume terms set at quote</p>
+              </div>
+
+              <ul class="plan-features">
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Everything in Individual for every team member</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Shared company logo, color tokens, and brand header</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Centralized contact and vCard update handling</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Tagged NFC and QR links per rep or open-house sign</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Batch wardrobe onboarding for teams of any size</span>
+                </li>
+                <li>
+                  <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Dedicated domain routing options under your brand</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn btn-primary" data-select-plan="team">Request Team plan</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working Front-End Subscribe / Waitlist Flow -->
+    <section class="section ground-surface" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="wrap subscribe-grid">
+        <div class="subscribe-copy">
+          <h2 id="subscribe-title">Request your Cardtiva card</h2>
+          <p class="lead">Join the early-access list or ask for a tailored Individual or Team card quote. Checkout is not connected on this preview page yet, so submitting stores your request summary locally without charging anything.</p>
+
+          <div class="spec-ledger" style="border-top-color: var(--line);">
+            <div class="spec-row" style="border-bottom-color: var(--line);">
+              <span class="spec-key" style="color: var(--muted);">Planned domain</span>
+              <span class="spec-val" style="color: var(--ink);">cardtiva.com</span>
+            </div>
+            <div class="spec-row" style="border-bottom-color: var(--line);">
+              <span class="spec-key" style="color: var(--muted);">Payment processor</span>
+              <span class="spec-val" style="color: var(--ink);">Not live in this preview</span>
+            </div>
+            <div class="spec-row" style="border-bottom-color: var(--line);">
+              <span class="spec-key" style="color: var(--muted);">Live reference card</span>
+              <span class="spec-val" style="color: var(--ink);">John Curri (6 outfits)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscribe-form-card">
+          <form id="subscribeForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="subName">Full name</label>
+                <input id="subName" name="name" type="text" autocomplete="name" required aria-describedby="errName">
+                <span class="field-error" id="errName" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="subEmail">Work email</label>
+                <input id="subEmail" name="email" type="email" autocomplete="email" required aria-describedby="errEmail">
+                <span class="field-error" id="errEmail" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="subCompany">Company or brokerage (optional)</label>
+                <input id="subCompany" name="company" type="text" autocomplete="organization">
+              </div>
+
+              <div class="field">
+                <label for="subPlan">Subscription tier</label>
+                <select id="subPlan" name="plan">
+                  <option value="individual">Individual (placeholder tier)</option>
+                  <option value="team">Company / Team (placeholder tier)</option>
+                </select>
+              </div>
+
+              <div class="field field--full" id="teamSizeField" hidden>
+                <label for="subSeats">Estimated team size</label>
+                <input id="subSeats" name="seats" type="number" min="2" max="500" inputmode="numeric" value="5" aria-describedby="errSeats">
+                <span class="field-error" id="errSeats" role="alert"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="subNotes">Outfits, NFC cards, or notes (optional)</label>
+                <textarea id="subNotes" name="notes" placeholder="Example: 3 outfits, matching NFC metal cards, custom open-house QR"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit card request</button>
+              <p class="form-disclaimer">Preview mode: no payment is collected and no external backend receives this form yet. Your submission renders a confirmation summary in this browser.</p>
+            </div>
+          </form>
+
+          <div class="form-confirmation" id="formConfirmation" role="status" aria-live="polite">
+            <h3>Request recorded locally</h3>
+            <p>Thank you. No payment processor or backend server is live on this preview yet, so nothing was charged or transmitted externally. Save or copy your request summary below:</p>
+            <div class="confirmation-summary" id="confirmationSummary"></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="copySummaryBtn">Copy summary</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="newRequestBtn">Submit another request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="section-head-copy">
+          <h2 id="faq-title">Common questions</h2>
+          <p class="lead">Straight answers on how Cardtiva runs in mobile browsers and what is live in this preview.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3 class="faq-q">Do visitors need to install an app or create an account?</h3>
+            <p class="faq-a">No. Every card is a plain HTTPS web URL opened by tapping an NFC card or scanning a QR code. iOS Safari and Android Chrome load the greeting video, outfit swatches, vCard download, and camera AR directly in the browser.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">Why does John Curri’s card have zero green-screen halo?</h3>
+            <p class="faq-a">Instead of relying on chroma keying, Cardtiva packs each 1088x960 frame with edge-dilated RGB color on the left half and a neural RVM grayscale alpha matte on the right half. A 2D canvas composites the matte back onto the RGB pixels on every frame.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">What happens when a visitor taps Save contact?</h3>
+            <p class="faq-a">The button downloads a standard vCard 3.0 (.vcf) file containing the sender’s name, brokerage or company, title, phone, email, website, digital card URL, and an embedded portrait photo. During the spoken greeting, the button pulses cleanly between 7.55s and 9.45s to match John’s voice cue.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">How does rear-camera AR room placement behave?</h3>
+            <p class="faq-a">On mobile devices over HTTPS, the live card requests rear-camera video via getUserMedia and lets the visitor drag, resize, and lock the speaker in place using W3C device orientation math. Desktop browsers show the interactive room preview on this page.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-q">Are the listed subscription prices final?</h3>
+            <p class="faq-a">No. Prices on this page are clearly labeled editable placeholders waiting for owner sign-off, and no payment processor is connected yet. Submitting the request form records a local confirmation preview only.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-close">
+        <div class="footer-close-copy">
+          <h2>Ready to launch your talking card?</h2>
+          <p class="lead" style="color: var(--inv-muted);">Test John Curri’s live hosted card first, then submit an Individual or Team request when you are ready.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#subscribe">Start your card</a>
+          <a class="btn btn-secondary" href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer">Open John Curri card</a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <a class="brand footer-brand" href="#top" aria-label="Cardtiva home">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="currentColor" style="color: var(--accent);"/>
+              <rect x="7" y="9" width="14" height="14" rx="3" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="2.2"/>
+              <path d="M19 12.5h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-9" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="14" r="2" fill="currentColor" style="color: var(--accent-ink);"/>
+              <path d="M10.5 20.5c.8-2.1 2-3.1 3.5-3.1s2.7 1 3.5 3.1" stroke="currentColor" style="color: var(--accent-ink);" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span>cardtiva</span>
+          </a>
+          <p class="footer-blurb">Interactive AI-powered digital business cards built for phones first, with real voices, zero-halo alpha video, NFC tap, QR scan, and AR placement.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#alpha">Neural transparency</a></li>
+            <li><a href="#outfits">Outfit switching</a></li>
+            <li><a href="#ar">AR room placement</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Flagship example</h3>
+          <ul>
+            <li><a href="https://b7series-cell.github.io/holo-cards/john/" target="_blank" rel="noopener noreferrer">John Curri live card</a></li>
+            <li><a href="./assets/john/john-curri.vcf" download="john-curri.vcf">Download John’s .vcf</a></li>
+            <li><a href="./assets/john/john-qr.svg" download="john-curri-qr.svg">Download John’s QR SVG</a></li>
+            <li><a href="https://www.curriproperties.com/" target="_blank" rel="noopener noreferrer">Curri Properties</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Subscription</h3>
+          <ul>
+            <li><a href="#pricing">Individual and Team plans</a></li>
+            <li><a href="#subscribe">Request early access</a></li>
+            <li><a href="#faq">Common questions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">cardtiva</div>
+
+      <div class="footer-legal">
+        <span>2026 Cardtiva (cardtiva.com)</span>
+        <span>Flagship showcase: John Curri, Realty World Curri Properties. Placeholder pricing pending owner finalization.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible NFC & QR Share Guide Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="shareModalTitle" style="font-size: 1.35rem;">NFC and QR share kit</h2>
+          <p class="muted-inline" style="font-size: 0.875rem;">John Curri live hosted card URLs</p>
+        </div>
+        <button type="button" class="modal-close" id="shareCloseBtn" aria-label="Close NFC and QR guide">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Sharing methods">
+        <button type="button" class="modal-tab" id="tabNfc" role="tab" aria-selected="true" aria-controls="panelNfc">NFC card tap</button>
+        <button type="button" class="modal-tab" id="tabQr" role="tab" aria-selected="false" aria-controls="panelQr">QR code scan</button>
+      </div>
+
+      <div class="modal-panel-body" id="panelNfc" role="tabpanel" aria-labelledby="tabNfc">
+        <div class="nfc-diagram-box">
+          <div class="nfc-card-graphic">
+            <div>
+              <div style="font-weight: 600; font-size: 1rem;">John Curri</div>
+              <div class="mono" style="color: var(--inv-muted); font-size: 0.78rem;">NTAG215 / NTAG216 URL record</div>
+            </div>
+            <svg class="nfc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--inv-muted);">Write the URL below to any NFC card. Hold the card near the top edge of an iPhone or the back center of an Android phone to launch directly in the browser.</p>
+        </div>
+
+        <div class="modal-url-box">https://b7series-cell.github.io/holo-cards/john/?src=nfc</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="copyNfcBtn">Copy NFC URL</button>
+          <a class="btn btn-secondary btn-sm" href="https://b7series-cell.github.io/holo-cards/john/?src=nfc" target="_blank" rel="noopener noreferrer">Open URL</a>
+        </div>
+      </div>
+
+      <div class="modal-panel-body" id="panelQr" role="tabpanel" aria-labelledby="tabQr" hidden>
+        <div class="modal-qr-card">
+          <img class="modal-qr-img" src="./assets/john/john-qr.svg" alt="Scannable QR code for John Curri's card" width="112" height="112">
+          <div>
+            <div style="font-weight: 600; margin-bottom: 4px;">Vector print QR</div>
+            <p class="muted-inline" style="font-size: 0.875rem;">Scales cleanly for yard signs, flyers, business card backs, and open-house sheets.</p>
+          </div>
+        </div>
+
+        <div class="modal-url-box">https://b7series-cell.github.io/holo-cards/john/?src=qr</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="copyQrBtn">Copy QR URL</button>
+          <a class="btn btn-secondary btn-sm" href="./assets/john/john-qr.svg" download="john-curri-qr.svg">Download SVG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
