@@ -774,4 +774,395 @@
   copyQrBtn.addEventListener("click", () => {
     copyUrl(`${JOHN_CARD.cardUrl}?src=qr`, copyQrBtn, "Copy QR URL");
   });
+
+  /* ---- Customer Card Studio & Voice Recording Guide ---- */
+  const CONSENT_SCRIPT =
+    "I am the owner of this voice and I consent to Google using this voice to create a synthetic voice model.";
+
+  const STUDIO_SCRIPTS = {
+    "real-estate":
+      "Hey there, thanks so much for stopping by and connecting with me today. Whether you’re buying your first home, exploring a waterfront property, or looking for the right commercial space, my goal is to make every step smooth, clear, and stress-free. Feel free to reach out anytime — I’m always happy to answer questions, walk you through the numbers, and help you get it done.",
+    founder:
+      "Thanks for scanning my card and connecting today. I started this company to solve real problems with clear communication, reliable craft, and fast follow-through. Whether you’re exploring an idea or ready to kick off a project, I’m always glad to talk through goals, timelines, and the smartest next step for your team.",
+    sales:
+      "Great meeting you today, and thanks for taking a quick look at my digital card. I help busy teams save time, cut out friction, and hit measurable goals without complicated onboarding. Reach out whenever you’re ready — I’d love to answer your questions and walk you through how everything works."
+  };
+
+  let activeSamplePreset = "real-estate";
+  const studioName = document.getElementById("studioName");
+  const studioPhonetic = document.getElementById("studioPhonetic");
+  const studioRole = document.getElementById("studioRole");
+  const studioCompany = document.getElementById("studioCompany");
+  const studioWebsite = document.getElementById("studioWebsite");
+  const studioMode = document.getElementById("studioMode");
+  const studioGreeting = document.getElementById("studioGreeting");
+  const studioGreetingStats = document.getElementById("studioGreetingStats");
+  const sampleScriptText = document.getElementById("sampleScriptText");
+  const copyConsentBtn = document.getElementById("copyConsentBtn");
+  const copySampleBtn = document.getElementById("copySampleBtn");
+  const copyFullGuideBtn = document.getElementById("copyFullGuideBtn");
+  const studioConsentFile = document.getElementById("studioConsentFile");
+  const studioSourceFile = document.getElementById("studioSourceFile");
+  const studioPhotos = document.getElementById("studioPhotos");
+  const studioConsentStatus = document.getElementById("studioConsentStatus");
+  const studioSourceStatus = document.getElementById("studioSourceStatus");
+  const studioPhotosStatus = document.getElementById("studioPhotosStatus");
+  const studioPhotoThumbs = document.getElementById("studioPhotoThumbs");
+  const studioReadiness = document.getElementById("studioReadiness");
+  const studioReadinessFill = document.getElementById("studioReadinessFill");
+  const downloadIntakeBtn = document.getElementById("downloadIntakeBtn");
+  const sendToRequestBtn = document.getElementById("sendToRequestBtn");
+  const recorderNotice = document.getElementById("recorderNotice");
+
+  const intakeState = {
+    consent: null,
+    source: null,
+    photos: []
+  };
+  let photoUrls = [];
+
+  function showRecorderNotice(msg) {
+    if (!recorderNotice) return;
+    if (!msg) {
+      recorderNotice.hidden = true;
+      recorderNotice.textContent = "";
+      return;
+    }
+    recorderNotice.hidden = false;
+    recorderNotice.textContent = msg;
+  }
+
+  function updateReadiness() {
+    const checks = [
+      Boolean(studioName && studioName.value.trim() && studioCompany && studioCompany.value.trim()),
+      Boolean(intakeState.consent),
+      Boolean(intakeState.source),
+      intakeState.photos.length > 0
+    ];
+    const done = checks.filter(Boolean).length;
+    if (studioReadiness) {
+      studioReadiness.textContent = `${done} / 4 ready`;
+      studioReadiness.classList.toggle("is-complete", done === 4);
+    }
+    if (studioReadinessFill) {
+      studioReadinessFill.style.transform = `scaleX(${(done / 4).toFixed(2)})`;
+      studioReadinessFill.classList.toggle("is-complete", done === 4);
+    }
+  }
+
+  function updateGreetingStats() {
+    if (!studioGreeting || !studioGreetingStats) return;
+    const words = studioGreeting.value.trim().split(/\s+/).filter(Boolean).length;
+    const estSec = Math.round(words / 2.5);
+    studioGreetingStats.textContent = `${words} words / ~${estSec}s`;
+    studioGreetingStats.classList.toggle("is-target", estSec >= 8 && estSec <= 12);
+  }
+
+  if (studioGreeting) {
+    studioGreeting.addEventListener("input", updateGreetingStats);
+    updateGreetingStats();
+  }
+
+  [studioName, studioCompany].forEach((el) => {
+    if (el) el.addEventListener("input", updateReadiness);
+  });
+
+  document.querySelectorAll("[data-sample-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-sample-preset");
+      if (!STUDIO_SCRIPTS[key]) return;
+      activeSamplePreset = key;
+      document.querySelectorAll("[data-sample-preset]").forEach((b) => {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      if (sampleScriptText) {
+        sampleScriptText.textContent = `“${STUDIO_SCRIPTS[key]}”`;
+      }
+    });
+  });
+
+  if (copyConsentBtn) {
+    copyConsentBtn.addEventListener("click", () => copyUrl(CONSENT_SCRIPT, copyConsentBtn, "Copy script"));
+  }
+
+  if (copySampleBtn) {
+    copySampleBtn.addEventListener("click", () => {
+      copyUrl(STUDIO_SCRIPTS[activeSamplePreset], copySampleBtn, "Copy script");
+    });
+  }
+
+  if (copyFullGuideBtn) {
+    copyFullGuideBtn.addEventListener("click", () => {
+      const fullGuide = [
+        "Cardtiva Voice Recording Instructions (~1 Minute)",
+        "",
+        "Record two short clips on your phone (Voice Memos app — .m4a or .wav) or a USB mic:",
+        "- Room: Quiet indoor space (bedroom, closet, or carpeted office). Avoid echo, fans, AC, or traffic.",
+        "- Mic distance: Hold the phone 6 to 8 inches from your mouth, slightly off to the side so breaths do not pop.",
+        "- Delivery: Warm, confident, natural conversation pace. No background music and no audio filters.",
+        "- Pauses: Leave about 1 second of silence before you start and after you finish.",
+        "",
+        "Recording 1 — Consent Clip (consent.wav, ~6 seconds)",
+        "Read verbatim with no extra words:",
+        `"${CONSENT_SCRIPT}"`,
+        "",
+        "Recording 2 — Voice Sample (source.wav, 10 to 30 seconds, aim for 20 to 25 seconds)",
+        `"${STUDIO_SCRIPTS[activeSamplePreset]}"`
+      ].join("\n");
+      copyUrl(fullGuide, copyFullGuideBtn, "Copy full client guide");
+    });
+  }
+
+  function inspectAudioDuration(file, callback) {
+    const tmpUrl = URL.createObjectURL(file);
+    const probe = new Audio();
+    probe.preload = "metadata";
+    probe.onloadedmetadata = () => {
+      const dur = Number.isFinite(probe.duration) ? probe.duration : null;
+      URL.revokeObjectURL(tmpUrl);
+      callback(dur);
+    };
+    probe.onerror = () => {
+      URL.revokeObjectURL(tmpUrl);
+      callback(null);
+    };
+    probe.src = tmpUrl;
+  }
+
+  function applyAudioAttachment(kind, file, durationSec, statusEl) {
+    intakeState[kind] = {
+      name: file.name,
+      bytes: file.size,
+      durationSec: durationSec !== null ? Number(durationSec.toFixed(1)) : null
+    };
+    if (statusEl) {
+      const durLabel = durationSec !== null ? ` (${durationSec.toFixed(1)}s)` : "";
+      if (kind === "source" && durationSec !== null && (durationSec < 10 || durationSec > 32)) {
+        statusEl.textContent = `${file.name}${durLabel} — aim for 10 to 30 seconds`;
+        statusEl.className = "upload-status is-warn";
+      } else {
+        statusEl.textContent = `Ready: ${file.name}${durLabel}`;
+        statusEl.className = "upload-status is-ok";
+      }
+    }
+    updateReadiness();
+  }
+
+  if (studioConsentFile) {
+    studioConsentFile.addEventListener("change", () => {
+      const file = studioConsentFile.files && studioConsentFile.files[0];
+      if (!file) {
+        intakeState.consent = null;
+        studioConsentStatus.textContent = "No file attached (or record on the left)";
+        studioConsentStatus.className = "upload-status";
+        updateReadiness();
+        return;
+      }
+      inspectAudioDuration(file, (dur) => applyAudioAttachment("consent", file, dur, studioConsentStatus));
+    });
+  }
+
+  if (studioSourceFile) {
+    studioSourceFile.addEventListener("change", () => {
+      const file = studioSourceFile.files && studioSourceFile.files[0];
+      if (!file) {
+        intakeState.source = null;
+        studioSourceStatus.textContent = "Target 10 to 30 seconds";
+        studioSourceStatus.className = "upload-status";
+        updateReadiness();
+        return;
+      }
+      inspectAudioDuration(file, (dur) => applyAudioAttachment("source", file, dur, studioSourceStatus));
+    });
+  }
+
+  if (studioPhotos) {
+    studioPhotos.addEventListener("change", () => {
+      photoUrls.forEach((u) => URL.revokeObjectURL(u));
+      photoUrls = [];
+      studioPhotoThumbs.innerHTML = "";
+      const files = Array.from(studioPhotos.files || []);
+      intakeState.photos = files.map((f) => ({ name: f.name, bytes: f.size }));
+
+      if (files.length === 0) {
+        studioPhotosStatus.textContent = "Clear front-facing photos in plain lighting";
+        studioPhotosStatus.className = "upload-status";
+      } else {
+        studioPhotosStatus.textContent = `${files.length} photo${files.length === 1 ? "" : "s"} selected`;
+        studioPhotosStatus.className = "upload-status is-ok";
+        files.slice(0, 6).forEach((f) => {
+          const url = URL.createObjectURL(f);
+          photoUrls.push(url);
+          const wrap = document.createElement("div");
+          wrap.className = "photo-thumb";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = `Selected portrait preview: ${f.name}`;
+          wrap.appendChild(img);
+          studioPhotoThumbs.appendChild(wrap);
+        });
+      }
+      updateReadiness();
+    });
+  }
+
+  /* Optional in-browser MediaRecorder for consent and voice sample */
+  function setupRecorder(kind, btnId, labelId, statusId, audioId, dlId, fileStatusEl, idleLabel) {
+    const btn = document.getElementById(btnId);
+    const label = document.getElementById(labelId);
+    const status = document.getElementById(statusId);
+    const audio = document.getElementById(audioId);
+    const dl = document.getElementById(dlId);
+    if (!btn || !label || !status || !audio || !dl) return;
+
+    let mediaRecorder = null;
+    let stream = null;
+    let chunks = [];
+    let timer = null;
+    let startedAt = 0;
+    let recordedUrl = null;
+
+    function stopTracks() {
+      if (stream) {
+        stream.getTracks().forEach((tr) => tr.stop());
+        stream = null;
+      }
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        showRecorderNotice("In-browser recording requires HTTPS or localhost with microphone support. You can record on your phone’s Voice Memos app and attach the file on the right.");
+        return;
+      }
+
+      showRecorderNotice("");
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        showRecorderNotice("Microphone permission was denied or unavailable. Record with your phone’s Voice Memos app and attach the audio file on the right.");
+        return;
+      }
+
+      chunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      startedAt = Date.now();
+      btn.classList.add("is-recording");
+      btn.setAttribute("aria-pressed", "true");
+      label.textContent = "Stop recording";
+      status.textContent = "Recording 0.0s";
+
+      timer = window.setInterval(() => {
+        const elapsed = (Date.now() - startedAt) / 1000;
+        status.textContent = `Recording ${elapsed.toFixed(1)}s`;
+      }, 200);
+
+      mediaRecorder.addEventListener("dataavailable", (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      });
+
+      mediaRecorder.addEventListener("stop", () => {
+        const dur = (Date.now() - startedAt) / 1000;
+        stopTracks();
+        btn.classList.remove("is-recording");
+        btn.setAttribute("aria-pressed", "false");
+        label.textContent = idleLabel;
+
+        const mimeType = mediaRecorder.mimeType || "audio/webm";
+        const ext = mimeType.includes("mp4") ? "m4a" : mimeType.includes("ogg") ? "ogg" : "webm";
+        const filename = `${kind === "consent" ? "consent" : "source"}.${ext}`;
+        const blob = new Blob(chunks, { type: mimeType });
+
+        if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+        recordedUrl = URL.createObjectURL(blob);
+        audio.src = recordedUrl;
+        audio.hidden = false;
+        dl.href = recordedUrl;
+        dl.download = filename;
+        dl.hidden = false;
+        status.textContent = `Recorded ${dur.toFixed(1)}s`;
+
+        applyAudioAttachment(kind, new File([blob], filename, { type: mimeType }), dur, fileStatusEl);
+      });
+
+      mediaRecorder.start();
+    });
+  }
+
+  setupRecorder("consent", "recConsentBtn", "recConsentLabel", "recConsentStatus", "recConsentAudio", "recConsentDownload", studioConsentStatus, "Record consent");
+  setupRecorder("source", "recSampleBtn", "recSampleLabel", "recSampleStatus", "recSampleAudio", "recSampleDownload", studioSourceStatus, "Record sample");
+
+  function buildIntakePayload() {
+    const name = studioName ? studioName.value.trim() : "";
+    const slug = (name || "customer-card").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "customer-card";
+    return {
+      slug,
+      payload: {
+        createdAt: new Date().toISOString(),
+        name,
+        phoneticPronunciation: studioPhonetic ? studioPhonetic.value.trim() : "",
+        role: studioRole ? studioRole.value.trim() : "",
+        company: studioCompany ? studioCompany.value.trim() : "",
+        website: studioWebsite ? studioWebsite.value.trim() : "",
+        displayModePreference: studioMode ? studioMode.value : "both",
+        greetingScript: studioGreeting ? studioGreeting.value.trim() : "",
+        sampleScriptPreset: activeSamplePreset,
+        consentStatementVerbatim: CONSENT_SCRIPT,
+        assets: {
+          consentAudio: intakeState.consent,
+          voiceSampleAudio: intakeState.source,
+          photos: intakeState.photos
+        }
+      }
+    };
+  }
+
+  if (downloadIntakeBtn) {
+    downloadIntakeBtn.addEventListener("click", () => {
+      const { slug, payload } = buildIntakePayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cardtiva-intake-${slug}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+      downloadIntakeBtn.textContent = "Downloaded JSON";
+      window.setTimeout(() => { downloadIntakeBtn.textContent = "Download intake JSON"; }, 1800);
+    });
+  }
+
+  if (sendToRequestBtn) {
+    sendToRequestBtn.addEventListener("click", () => {
+      const { payload } = buildIntakePayload();
+      if (payload.name && subName) subName.value = payload.name;
+      if (payload.company && subCompany) subCompany.value = payload.company;
+      if (subNotes) {
+        const noteLines = [
+          `Display mode: ${payload.displayModePreference}`,
+          payload.role ? `Role: ${payload.role}` : "",
+          payload.phoneticPronunciation ? `Pronunciation: ${payload.phoneticPronunciation}` : "",
+          payload.assets.consentAudio ? `Consent clip: ${payload.assets.consentAudio.name}` : "Consent clip: pending",
+          payload.assets.voiceSampleAudio ? `Voice sample: ${payload.assets.voiceSampleAudio.name}` : "Voice sample: pending",
+          `Photos attached: ${payload.assets.photos.length}`,
+          payload.greetingScript ? `Greeting: ${payload.greetingScript}` : ""
+        ].filter(Boolean);
+        subNotes.value = noteLines.join("\n");
+      }
+      document.getElementById("subscribe").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      window.setTimeout(() => {
+        if (subEmail) subEmail.focus({ preventScroll: true });
+      }, prefersReducedMotion ? 0 : 420);
+    });
+  }
 })();
